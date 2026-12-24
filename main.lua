@@ -1481,3 +1481,62 @@ updateMobile()
 sync()
 
 -- Made with love by ChiChan ♡
+
+--------------------------------------------------
+-- CHICHAN CUTE THEME 🎀
+--------------------------------------------------
+
+title.Text = "🎀 ChiChan Best Script ♡"
+
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(
+        0, Color3.fromRGB(246, 175, 211)
+    ),
+    ColorSequenceKeypoint.new(
+        1, Color3.fromRGB(219, 112, 165)
+    )
+})
+gradient.Rotation = 20
+gradient.Parent = header
+
+local outline = Instance.new("UIStroke")
+outline.Color = Color3.fromRGB(244, 160, 200)
+outline.Thickness = 2
+outline.Transparency = 0.15
+outline.Parent = menu
+
+-- Floating bow button
+
+local bow = Instance.new("TextButton")
+bow.Name = "ChiChanBow"
+bow.Size = UDim2.fromOffset(50, 50)
+bow.Position = UDim2.fromOffset(15, 85)
+bow.BackgroundColor3 = Color3.fromRGB(249, 175, 212)
+bow.Text = "🎀"
+bow.TextSize = 25
+bow.TextColor3 = Color3.new(1, 1, 1)
+bow.Parent = gui
+
+local bowCorner = Instance.new("UICorner")
+bowCorner.CornerRadius = UDim.new(1, 0)
+bowCorner.Parent = bow
+
+local bowOutline = Instance.new("UIStroke")
+bowOutline.Color = Color3.fromRGB(255, 225, 240)
+bowOutline.Thickness = 2
+bowOutline.Parent = bow
+
+bow.Activated:Connect(function()
+    menu.Visible = not menu.Visible
+end)
+
+-- Cute sidebar labels
+
+for _, object in ipairs(sidebar:GetChildren()) do
+    if object:IsA("TextButton") then
+        object.Text = "♡ " .. object.Text
+    end
+end
+
+-- End of cute theme ♡
